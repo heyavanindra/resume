@@ -18,7 +18,5 @@ jobs:
           xargs tlmgr install < texlive-packages.txt
           sudo apt-get update
           sudo apt-get install -y poppler-utils
-      - name: Check all PDFs and synced sources
-        run: |
-          task sync
-          git diff --exit-code -- src/
+      - name: Check all PDFs
+        run: task check

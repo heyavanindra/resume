@@ -41,7 +41,7 @@ The dark versions read from their corresponding light sources. Edit [`src/dark/t
 
 ## Contributing
 
-Run `task sync` before opening a pull request so the font variants are up to date. GitHub Actions checks that the generated sources match the draft and that all eight PDFs build successfully.
+During drafting, edit `src/resume.tex` and run `task check`. Run `task sync` once the draft is final. GitHub Actions checks that all eight PDFs build from the sources in the current commit.
 
 ## License
 
