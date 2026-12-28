@@ -1,0 +1,24 @@
+\AddToHook{package/hyperref/after}{%
+  \hypersetup{colorlinks=true,urlcolor=linkblue}%
+}
+
+\newcommand{\resumeDarkProjectLink}[2]{%
+  \textcolor{linkblue}{\resumeBaseProjectLink{#1}{#2}}%
+}
+
+% Apply the palette after the resume defines its light colors and formatting.
+\AddToHook{begindocument/end}{%
+  \definecolor{darkpage}{HTML}{1A1D24}%
+  \pagecolor{darkpage}%
+  \color[HTML]{E6E8EC}%
+  \definecolor{heading}{HTML}{F8FAFC}%
+  \definecolor{secondary}{HTML}{94A3B8}%
+  \colorlet{dategray}{secondary}%
+  \definecolor{linkblue}{HTML}{60A5FA}%
+  \colorlet{rulegray}{linkblue!38!darkpage}%
+  \titleformat{\section}{%
+    \sffamily\fontsize{12pt}{14pt}\selectfont\resumeSemibold\color{linkblue}%
+  }{}{0em}{}[{\vspace{1pt}\color{rulegray}\titlerule[0.4pt]}]%
+  \let\resumeBaseProjectLink\resumeProjectLink
+  \let\resumeProjectLink\resumeDarkProjectLink
+}

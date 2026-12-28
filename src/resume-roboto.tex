@@ -1,0 +1,198 @@
+% Synced from resume.tex. Edit resume.tex and run task sync.
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[english]{babel}
+\input{glyphtounicode}
+% BEGIN FONT SETUP
+\usepackage[sfdefault]{roboto}
+% Map Roboto's ligatures to searchable text.
+\pdfglyphtounicode{uniFB01}{0066 0069}
+\pdfglyphtounicode{uniFB02}{0066 006C}
+\pdfglyphtounicode{uniFB03}{0066 0066 0069}
+\pdfglyphtounicode{uniFB04}{0066 0066 006C}
+% END FONT SETUP
+\pdfgentounicode=1
+
+\pagestyle{empty}
+
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.4in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\definecolor{heading}{HTML}{183044}
+\definecolor{secondary}{HTML}{475569}
+\definecolor{dategray}{HTML}{262626}
+\definecolor{rulegray}{HTML}{A6B1BD}
+\definecolor{linkblue}{HTML}{1D4ED8}
+
+\providecommand{\resumeSemibold}{\fontseries{sb}\selectfont}
+\titleformat{\section}{
+  \sffamily\fontsize{12pt}{14pt}\selectfont\resumeSemibold\color{heading}
+}{}{0em}{}[{\vspace{1pt}\color{rulegray}\titlerule[0.4pt]}]
+\titlespacing*{\section}{0pt}{12pt}{6.5pt}
+
+\newcommand{\resumeContactSep}{\enspace\textperiodcentered\enspace}
+\newcommand{\resumeItem}[1]{\item #1}
+\newcommand{\resumeDate}[1]{\textcolor{dategray}{\small #1}}
+\newcommand{\resumeDetail}[1]{\textcolor{secondary}{\small\itshape #1}}
+\newcommand{\resumeSubheading}[4]{
+  \item
+  \begin{tabular*}{\linewidth}[t]{l@{\extracolsep{\fill}}r}
+    {\fontsize{11pt}{13pt}\selectfont\resumeSemibold #1} & \resumeDate{#2}\\
+    \resumeDetail{#3} & \resumeDetail{#4}\\
+  \end{tabular*}\par
+}
+\newcommand{\resumeProjectLink}[2]{%
+  \textcolor{linkblue}{\upshape
+    \if\relax\detokenize{#2}\relax
+      #1%
+    \else
+      \href{#2}{#1}%
+    \fi}%
+}
+\newcommand{\resumeProjectHeading}[5]{%
+  \resumeSubheading{#1}{#2}{#3}{%
+    \resumeProjectLink{GitHub}{#4}\resumeContactSep
+    \resumeProjectLink{Live Demo}{#5}}%
+}
+\newcommand{\resumeItemListStart}{
+  \begin{itemize}[
+    leftmargin=13pt,
+    label=\textendash,
+    topsep=2.5pt,
+    itemsep=2.5pt,
+    parsep=0pt,
+    partopsep=0pt
+  ]
+  \small\setlength{\baselineskip}{13pt}
+}
+\newcommand{\resumeItemListEnd}{\end{itemize}}
+\newcommand{\resumeSubHeadingListStart}{
+  \begin{itemize}[
+    leftmargin=0pt,
+    label={},
+    topsep=0pt,
+    itemsep=11pt,
+    parsep=0pt,
+    partopsep=0pt
+  ]
+}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+
+\begin{document}
+\fontsize{10.5pt}{12.5pt}\selectfont
+
+%----------HEADING----------
+\begingroup
+    {\Huge\bfseries\color{heading} Avanindra Tewari\par}
+    \vspace{3pt}
+    {\sffamily\color{secondary}
+      {\large Software Engineer}\quad\textcolor{heading}{\textbullet}\quad Gurugram, India\par}
+    \vspace{6pt}
+    \sffamily\fontsize{9pt}{11pt}\selectfont\color{secondary}
+    \mbox{+91-7068055152}\resumeContactSep
+    \href{mailto:heyavanindra@gmail.com}{heyavanindra@gmail.com}\resumeContactSep
+    \href{https://www.linkedin.com/in/avanindra-tewari-5b358525a/}{linkedin.com/in/avanindra-tewari}\resumeContactSep
+    \href{https://github.com/heyavanindra}{github.com/heyavanindra}\resumeContactSep
+    \href{https://avanindra.in}{avanindra.in}\par
+\endgroup
+
+
+
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{Software Engineer (Associate)}{January 2026 -- Present}
+{Masters' Union}{}
+\resumeItemListStart
+
+\resumeItem{Optimized React Native rendering, navigation, and animation lifecycles, achieving a \textbf{52\% reduction in screen loading time} on low-end Android devices in benchmark testing.}
+
+\resumeItem{Contributed to a \textbf{payment reconciliation system} leveraging PostgreSQL transactional outbox, BullMQ, and idempotent event processing to ensure reliable payment processing and duplicate-capture recovery.}
+
+\resumeItem{Developed an \textbf{event photo processing pipeline} integrating AWS Lambda, DynamoDB, and backend services to automate AI-powered face recognition and event gallery management.}
+
+\resumeItem{Engineered a \textbf{real-time messaging layer} in React Native (Expo), reconciling asynchronous WebSocket events with optimistic client state to maintain responsive and consistent conversations across direct and group chats.}
+
+\resumeItemListEnd
+
+
+\resumeSubheading
+{Technical Development Intern}{April 2025 -- October 2025}
+{Nivesh Jano (On-Site)}{}
+\resumeItemListStart
+\resumeItem{Designed and developed an end-to-end \textbf{Applicant Tracking System (ATS)}, integrating job management, candidate assessments, interview scheduling, and hiring workflows with role-based access control.}
+
+\resumeItem{Automated candidate intake through an \textbf{IMAP-based email ingestion pipeline}, enabling structured data extraction, file processing, and interview scheduling.}
+
+\resumeItem{Delivered \textbf{7+ production modules} across fintech and recruitment operations using MERN and Next.js, including credit scoring and multilingual workflows.}
+\resumeItemListEnd
+
+
+\resumeSubHeadingListEnd
+
+%-----------SKILLS-----------
+\section{Skills}
+{\setlength{\baselineskip}{13.5pt}
+{\resumeSemibold Languages:} Go, Python, TypeScript, JavaScript, Bash \\
+{\resumeSemibold Frontend:} React, Next.js, React Native \\
+{\resumeSemibold Backend:} Node.js, Bun, Express.js, Hono, Echo, WebSockets, BullMQ \\
+{\resumeSemibold Databases:} PostgreSQL, Redis, DynamoDB \\
+{\resumeSemibold Cloud \& DevOps:} AWS, Linux, Docker, Kubernetes, GitHub Actions\par}
+
+%-----------PROJECTS-----------
+\section{Projects}
+\resumeSubHeadingListStart
+% Fill the last two arguments of each project heading with its full URLs.
+% Previous live URL: https://thecoffeeroom.in
+\resumeProjectHeading
+{Doodle Jam - Real-Time Collaborative Canvas}
+{December 2025}
+{Next.js, WebSockets, PostgreSQL, Docker}
+{} % GitHub URL
+{} % Live Demo URL
+\resumeItemListStart
+\resumeItem{\textbf{Architected a full-stack collaborative drawing platform} with 4 microservices, enabling real-time synchronization across concurrent users using WebSockets, Redis, and Bull Queue.}
+\resumeItem{Engineered 8 drawing tools with undo/redo functionality and built a scalable PostgreSQL-backed persistence layer, supporting \textbf{100+ concurrent drawing operations per room} with sub-\textbf{50ms} update latency.}
+\resumeItem{Automated CI/CD using GitHub Actions and Docker, containerizing 4 services and deploying to a VPS via SSH, increasing deployment automation to \textbf{95\%+} and reducing deployment time from \textbf{20 minutes to under 3 minutes}.}
+\resumeItemListEnd
+
+% Previous live URL: https://fastinvo.avanindra.in
+\resumeProjectHeading
+{FastInvo - Invoice Generator}
+{November 2025}
+{Next.js 16, TypeScript, React Hook Form, Bun}
+{} % GitHub URL
+{} % Live Demo URL
+\resumeItemListStart
+\resumeItem{Built an invoice generation SaaS using Next.js and TypeScript with real-time form validation, PDF generation, and responsive layouts.}
+\resumeItem{Integrated real-time PDF preview with debounced updates and schema validation to improve user experience and maintain data integrity.}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%-----------EDUCATION-----------
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Bachelor of Computer Applications}{Graduated: 2025}
+    {University Of Lucknow, Lucknow}{}
+\resumeSubHeadingListEnd
+
+\end{document}

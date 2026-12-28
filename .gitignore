@@ -1,8 +1,12 @@
 /.build/
-/resume.aux
-/resume.fdb_latexmk
-/resume.fls
-/resume.log
-/resume.out
-/resume.pdf
-/resume.synctex.gz
+/output/
+
+# Artifacts from running LaTeX directly.
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+/resume*.pdf
+/src/resume*.pdf

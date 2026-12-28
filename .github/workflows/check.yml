@@ -1,0 +1,24 @@
+name: Check resume PDFs
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: go-task/setup-task@v2
+      - uses: r-lib/actions/setup-tinytex@v2
+      - name: Install TeX packages and Poppler
+        run: |
+          xargs tlmgr install < texlive-packages.txt
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+      - name: Check all PDFs and synced sources
+        run: |
+          task sync
+          git diff --exit-code -- src/

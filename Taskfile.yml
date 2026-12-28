@@ -1,0 +1,156 @@
+version: '3'
+silent: true
+
+vars:
+  SOURCE_DIR: src
+  BUILD_DIR: .build
+  OUTPUT_DIR: output
+  SUBDIR: ''
+
+tasks:
+  default:
+    cmds:
+      - task: inter
+
+  sync:
+    desc: Copy the current resume into the font variants and verify the PDFs
+    cmds:
+      - python3 scripts/sync-resumes.py
+      - task: check
+
+  plex:
+    desc: Build the IBM Plex Sans PDF
+    cmds:
+      - task: build
+        vars: { NAME: resume-ibm-plex-sans }
+
+  inter:
+    desc: Build the Inter PDF
+    cmds:
+      - task: build
+        vars: { NAME: resume }
+
+  roboto:
+    desc: Build the Roboto PDF
+    cmds:
+      - task: build
+        vars: { NAME: resume-roboto }
+
+  latin-modern:
+    desc: Build the Latin Modern PDF
+    cmds:
+      - task: build
+        vars: { NAME: resume-latin-modern }
+
+  all:
+    desc: Build all four light PDFs
+    deps: [plex, inter, roboto, latin-modern]
+
+  dark:
+    desc: Build all four dark PDFs
+    deps: [dark:plex, dark:inter, dark:roboto, dark:latin-modern]
+
+  dark:plex:
+    desc: Build the dark IBM Plex Sans PDF
+    cmds:
+      - task: build
+        vars: { NAME: resume-ibm-plex-sans, SUBDIR: dark/ }
+
+  dark:inter:
+    desc: Build the dark Inter PDF
+    cmds:
+      - task: build
+        vars: { NAME: resume, SUBDIR: dark/ }
+
+  dark:roboto:
+    desc: Build the dark Roboto PDF
+    cmds:
+      - task: build
+        vars: { NAME: resume-roboto, SUBDIR: dark/ }
+
+  dark:latin-modern:
+    desc: Build the dark Latin Modern PDF
+    cmds:
+      - task: build
+        vars: { NAME: resume-latin-modern, SUBDIR: dark/ }
+
+  text:
+    desc: Print the current draft PDF's extracted text
+    deps: [inter]
+    cmds:
+      - pdftotext -layout "{{.OUTPUT_DIR}}/resume.pdf" -
+
+  check:
+    desc: Verify every PDF has one page and extractable text
+    deps: [all, dark]
+    cmds:
+      - |
+        set -e
+        for pdf in "{{.OUTPUT_DIR}}"/resume*.pdf "{{.OUTPUT_DIR}}"/dark/resume*.pdf; do
+          info=$(LC_ALL=C pdfinfo "$pdf")
+          pages=$(printf '%s\n' "$info" | awk '/^Pages:/ { print $2 }')
+          if [ "$pages" != 1 ]; then
+            echo "Expected one page in $pdf, found $pages." >&2
+            exit 1
+          fi
+          relative=${pdf#{{.OUTPUT_DIR}}/}
+          text="{{.BUILD_DIR}}/${relative%.pdf}.txt"
+          pdftotext -layout "$pdf" "$text"
+          if ! grep -q '[^[:space:]]' "$text"; then
+            echo "No extractable text in $pdf." >&2
+            exit 1
+          fi
+          echo "Verified one page and extractable text in $pdf"
+        done
+
+  clean:
+    desc: Remove generated PDFs and LaTeX build files
+    cmds:
+      - rm -rf -- "{{.BUILD_DIR}}" "{{.OUTPUT_DIR}}"
+
+  build:
+    internal: true
+    status:
+      - |
+        pdf="{{.OUTPUT_DIR}}/{{.SUBDIR}}{{.NAME}}.pdf"
+        test "$pdf" -nt Taskfile.yml || exit 1
+        source="{{.SOURCE_DIR}}/{{.NAME}}.tex"
+        test -f "$source" && test "$pdf" -nt "$source" || exit 1
+        if [ -n "{{.SUBDIR}}" ]; then
+          for dependency in "{{.SOURCE_DIR}}/{{.SUBDIR}}{{.NAME}}.tex" "{{.SOURCE_DIR}}/{{.SUBDIR}}theme.tex"; do
+            test -f "$dependency" && test "$pdf" -nt "$dependency" || exit 1
+          done
+        fi
+    cmds:
+      - |
+        set -e
+        compiler=${PDFLATEX:-}
+        if [ -z "$compiler" ]; then
+          compiler=$(command -v pdflatex || true)
+        fi
+        if [ -z "$compiler" ]; then
+          for candidate in "$HOME"/.TinyTeX/bin/*/pdflatex; do
+            if [ -x "$candidate" ]; then
+              compiler=$candidate
+              break
+            fi
+          done
+        fi
+        if [ -z "$compiler" ]; then
+          echo "Install pdfLaTeX or set PDFLATEX to its path." >&2
+          exit 1
+        fi
+
+        build_dir="{{.BUILD_DIR}}/{{.SUBDIR}}"
+        output_dir="{{.OUTPUT_DIR}}/{{.SUBDIR}}"
+        mkdir -p "$build_dir" "$output_dir"
+        log="$build_dir{{.NAME}}.build.log"
+        for pass in 1 2; do
+          if ! "$compiler" -interaction=nonstopmode -halt-on-error -file-line-error \
+            -output-directory="$build_dir" "{{.SOURCE_DIR}}/{{.SUBDIR}}{{.NAME}}.tex" > "$log" 2>&1; then
+            tail -n 30 "$log" >&2
+            exit 1
+          fi
+        done
+        mv "${build_dir}{{.NAME}}.pdf" "${output_dir}{{.NAME}}.pdf"
+        echo "Built ${output_dir}{{.NAME}}.pdf"
